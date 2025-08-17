@@ -27,91 +27,94 @@
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="<?php echo base_url(); ?>assets/ppdb/dist/assets/media/logos/favicon.ico" />
     <style>
-    .blink {
-        animation: blinker 1.5s linear infinite;
-    }
-
-    @keyframes blinker {
-        50% {
-            opacity: 0;
+        .blink {
+            animation: blinker 1.5s linear infinite;
         }
-    }
 
-    .g-recaptcha {
-        display: inline-block;
-    }
+        @keyframes blinker {
+            50% {
+                opacity: 0;
+            }
+        }
 
-    #recaptcha_confirm>div {
-        margin: 0 auto .5em;
-    }
+        .g-recaptcha {
+            display: inline-block;
+        }
 
-    .select2-container {
-        box-sizing: border-box;
-        display: block;
-        margin: 0;
-        position: relative;
-        vertical-align: middle;
-    }
+        #recaptcha_confirm>div {
+            margin: 0 auto .5em;
+        }
 
-    .select2-container--default .select2-selection--single,
-    .select2-container--default .select2-selection--multiple {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border: 1px solid #E4E6EF;
-        outline: none !important;
-        border-radius: 0.42rem;
-        height: auto;
-        line-height: 0;
-        padding: 0.43rem 0.42rem;
-        background: #F3F6F9;
-    }
+        .select2-container {
+            box-sizing: border-box;
+            display: block;
+            margin: 0;
+            position: relative;
+            vertical-align: middle;
+        }
 
-    .blockMsg {
-        max-width: 75px;
-    }
+        .select2-container--default .select2-selection--single,
+        .select2-container--default .select2-selection--multiple {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #E4E6EF;
+            outline: none !important;
+            border-radius: 0.42rem;
+            height: auto;
+            line-height: 0;
+            padding: 0.43rem 0.42rem;
+            background: #F3F6F9;
+        }
+
+        .blockMsg {
+            max-width: 75px;
+        }
     </style>
     <script src='https://www.google.com/recaptcha/api.js'></script>
     <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
     <?php $key = $this->db->get_where('third_party_ppdb', array('id_third_party_ppdb' => 1))->result(); ?>
     <script>
-    var OneSignal = window.OneSignal || [];
-    var initConfig = {
-        appId: "<?php echo $key[0]->onesignal_app_id_ppdb; ?>",
-        safari_web_id: "<?php echo $key[0]->onesignal_app_id_ppdb_safari; ?>",
-        notifyButton: {
-            enable: true,
-            size: 'medium',
-            /* One of 'small', 'medium', or 'large' */
-            theme: 'default',
-            /* One of 'default' (red-white) or 'inverse" (white-red) */
-            position: 'bottom-left',
-            text: {
-                'tip.state.unsubscribed': 'Kilk untuk mendapatkan notifikasi',
-                'tip.state.subscribed': "Anda telah mengaktifkan notifikasi",
-                'tip.state.blocked': "Anda memblokir notifikasi",
-                'message.prenotify': 'Kilk untuk mendapatkan notifikasi',
-                'message.action.subscribed': "Terima kasih telah menambahkan notifikasi!",
-                'message.action.resubscribed': "Anda telah mengaktifkan notifikasi",
-                'message.action.unsubscribed': "Anda tidak akan mendapatkan notifikasi",
-                'dialog.main.title': 'KELOLA NOTIFIKASI',
-                'dialog.main.button.subscribe': 'AKTIFKAN',
-                'dialog.main.button.unsubscribe': 'NON-AKTIFKAN',
-                'dialog.blocked.title': 'Unblock Notifikasi',
-                'dialog.blocked.message': "Ikuti intruksi untuk mengaktifkan notifikasi:"
+        var OneSignal = window.OneSignal || [];
+        var initConfig = {
+            appId: "<?php echo $key[0]->onesignal_app_id_ppdb; ?>",
+            safari_web_id: "<?php echo $key[0]->onesignal_app_id_ppdb_safari; ?>",
+            notifyButton: {
+                enable: true,
+                size: 'medium',
+                /* One of 'small', 'medium', or 'large' */
+                theme: 'default',
+                /* One of 'default' (red-white) or 'inverse" (white-red) */
+                position: 'bottom-left',
+                text: {
+                    'tip.state.unsubscribed': 'Kilk untuk mendapatkan notifikasi',
+                    'tip.state.subscribed': "Anda telah mengaktifkan notifikasi",
+                    'tip.state.blocked': "Anda memblokir notifikasi",
+                    'message.prenotify': 'Kilk untuk mendapatkan notifikasi',
+                    'message.action.subscribed': "Terima kasih telah menambahkan notifikasi!",
+                    'message.action.resubscribed': "Anda telah mengaktifkan notifikasi",
+                    'message.action.unsubscribed': "Anda tidak akan mendapatkan notifikasi",
+                    'dialog.main.title': 'KELOLA NOTIFIKASI',
+                    'dialog.main.button.subscribe': 'AKTIFKAN',
+                    'dialog.main.button.unsubscribe': 'NON-AKTIFKAN',
+                    'dialog.blocked.title': 'Unblock Notifikasi',
+                    'dialog.blocked.message': "Ikuti intruksi untuk mengaktifkan notifikasi:"
+                },
             },
-        },
-    };
-    OneSignal.push(function() {
-        OneSignal.SERVICE_WORKER_PARAM = {
-            scope: '/push/onesignal/'
         };
-        OneSignal.SERVICE_WORKER_PATH = 'push/onesignal/OneSignalSDKWorker.js'
-        OneSignal.SERVICE_WORKER_UPDATER_PATH = 'push/onesignal/OneSignalSDKUpdaterWorker.js'
-        OneSignal.init(initConfig);
-    });
+        OneSignal.push(function() {
+            OneSignal.SERVICE_WORKER_PARAM = {
+                scope: '/push/onesignal/'
+            };
+            OneSignal.SERVICE_WORKER_PATH = 'push/onesignal/OneSignalSDKWorker.js'
+            OneSignal.SERVICE_WORKER_UPDATER_PATH = 'push/onesignal/OneSignalSDKUpdaterWorker.js'
+            OneSignal.init(initConfig);
+        });
     </script>
 </head>
+<script>
+    var HOST_URL = "<?php echo base_url(); ?>";
+</script>
 <!--begin::Global Theme Bundle(used by all pages)-->
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/plugins/global/plugins.bundle.js"></script>
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/plugins/custom/prismjs/prismjs.bundle.js"></script>

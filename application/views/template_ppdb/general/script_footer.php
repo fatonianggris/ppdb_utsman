@@ -10,6 +10,7 @@
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/forms/widgets/jquery-mask.js"></script>
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/forms/widgets/bootstrap-datepicker.js"></script>
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/forms/widgets/bootstrap-daterangepicker.js"></script>
+<script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/forms/widgets/bootstrap-datetimepicker.js"></script>
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/forms/widgets/bootstrap-maxlength.js"></script>
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/file-upload/image-input-emp.js"></script>
 <script src="<?php echo base_url(); ?>assets/ppdb/dist/assets/js/pages/crud/forms/editors/ckeditor-classic.js"></script>

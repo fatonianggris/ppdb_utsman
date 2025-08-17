@@ -541,7 +541,7 @@
                                                         <span class="menu-text">Daftar & Tambah Biaya</span>
                                                     </a>
                                                 </li>
-												<li class="menu-item menu-item-submenu" data-menu-toggle="hover"
+                                                <li class="menu-item menu-item-submenu" data-menu-toggle="hover"
                                                     aria-haspopup="true">
                                                     <a href="<?php echo site_url("/ppdb/settings/cost/edit_cost_guide") ?>"
                                                         class="menu-link">
@@ -655,6 +655,16 @@
                                                             <span></span>
                                                         </i>
                                                         <span class="menu-text">Third Party</span>
+                                                    </a>
+                                                </li>
+                                                <li class="menu-item menu-item-submenu" data-menu-toggle="hover"
+                                                    aria-haspopup="true">
+                                                    <a href="<?php echo site_url("/ppdb/settings/quota/settings_quota"); ?>"
+                                                        class="menu-link">
+                                                        <i class="menu-bullet menu-bullet-dot">
+                                                            <span></span>
+                                                        </i>
+                                                        <span class="menu-text">Atur Kuota Daftar</span>
                                                     </a>
                                                 </li>
                                             </ul>

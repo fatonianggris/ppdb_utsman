@@ -464,7 +464,9 @@ $config['csrf_exclude_uris'] = array(
 
 	'ppdb/register/check_email_register',
 	'ppdb/api/accept_payment_ppdb',
-	'ppdb/report/export_data_register_csv'
+	'ppdb/report/export_data_register_csv',
+	'ppdb/payment/accept_bill_ppdb'
+	
 );
 /*
   |--------------------------------------------------------------------------
